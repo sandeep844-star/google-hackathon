@@ -1,0 +1,30 @@
+# ── Core ML ──────────────────────────────────────────────────────────
+torch
+transformers
+tokenizers
+scikit-learn
+sentence-transformers
+
+# ── Data ─────────────────────────────────────────────────────────────
+pandas
+numpy
+scipy
+tqdm
+
+# ── Backend ──────────────────────────────────────────────────────────
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+
+# ── Real-time verification ───────────────────────────────────────────
+feedparser
+beautifulsoup4
+requests
+
+# ── GNN (existing pipeline) ─────────────────────────────────────────
+torch-geometric
+networkx
+
+# ── Fact-checking Upgrade ────────────────────────────────────────────
+spacy

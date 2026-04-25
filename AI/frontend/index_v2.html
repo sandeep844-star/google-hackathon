@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KINETIC_MATRIX // V2.0</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#00696f",
+                        "on-secondary-container": "#fff6fc",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#ffdad6",
+                        "tertiary": "#fff5f4",
+                        "outline-variant": "#3a494b",
+                        "secondary": "#ebb2ff",
+                        "tertiary-container": "#ffd0cb",
+                        "on-surface": "#e2e2e8",
+                        "on-tertiary": "#690006",
+                        "on-surface-variant": "#b9cacb",
+                        "tertiary-fixed-dim": "#ffb4ab",
+                        "surface-container": "#1e2024",
+                        "on-tertiary-fixed": "#410002",
+                        "secondary-fixed": "#f8d8ff",
+                        "on-tertiary-container": "#c20014",
+                        "surface-dim": "#111318",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#333539",
+                        "on-primary": "#00363a",
+                        "on-secondary-fixed-variant": "#74009f",
+                        "secondary-fixed-dim": "#ebb2ff",
+                        "surface-variant": "#333539",
+                        "primary-container": "#00f2ff",
+                        "surface-tint": "#00dbe7",
+                        "inverse-on-surface": "#2f3035",
+                        "on-secondary-fixed": "#320047",
+                        "surface": "#111318",
+                        "on-primary-container": "#006a71",
+                        "surface-container-lowest": "#0c0e12",
+                        "background": "#111318",
+                        "on-tertiary-fixed-variant": "#93000c",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#00dbe7",
+                        "outline": "#849495",
+                        "on-error": "#690005",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-secondary": "#520072",
+                        "surface-container-high": "#282a2e",
+                        "primary-fixed": "#74f5ff",
+                        "surface-bright": "#37393e",
+                        "primary": "#e1fdff",
+                        "secondary-container": "#b600f8",
+                        "inverse-surface": "#e2e2e8",
+                        "surface-container-low": "#1a1c20",
+                        "on-primary-fixed": "#002022",
+                        "on-background": "#e2e2e8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "display": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"],
+                        "mono": ["JetBrains Mono"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(51, 53, 57, 0.6);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(225, 253, 255, 0.15);
+        }
+        .glow-cyan { box-shadow: 0 0 15px rgba(0, 242, 255, 0.08); }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .ticker-scroll {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 30s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: #111318; }
+        ::-webkit-scrollbar-thumb { background: #3a494b; border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00f2ff; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary overflow-hidden">
+<!-- Top Status Bar -->
+<header class="bg-[#111318] dark:bg-[#111318] text-[#00f2ff] dark:text-[#00f2ff] font-['Space_Grotesk'] tracking-tight uppercase text-xs font-bold docked full-width top-0 border-b-2 border-[#00f2ff]/20 bg-[#1e2024] shadow-[0_0_15px_rgba(0,242,255,0.08)] flat no shadows flex justify-between items-center w-full px-6 h-14 fixed z-50">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black text-[#00f2ff] tracking-tighter">KINETIC_MATRIX // V2.0</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-[#00f2ff] border-b-2 border-[#00f2ff] pb-1" href="#">STRAT_MAP</a>
+<a class="text-slate-500 hover:text-[#00f2ff]/70" href="#">SIGINT</a>
+<a class="text-slate-500 hover:text-[#00f2ff]/70" href="#">PSYOPS</a>
+<a class="text-slate-500 hover:text-[#00f2ff]/70" href="#">COGNITIVE_LOAD</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 bg-surface-container-high px-3 py-1 border border-outline-variant/30">
+<span class="font-mono text-[10px] text-on-surface-variant">// PKT_LOSS: 0.003%</span>
+<span class="font-mono text-[10px] text-on-surface-variant">// UPTIME: 144:12:09</span>
+</div>
+<div class="text-on-tertiary-container bg-tertiary-container/10 px-3 py-1 flex items-center gap-2 border border-on-tertiary-container/30">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container animate-pulse"></span>
+                THREAT_LEVEL: CRITICAL
+            </div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 hover:text-[#00f2ff] cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-slate-400 hover:text-[#00f2ff] cursor-pointer" data-icon="terminal">terminal</span>
+<span class="material-symbols-outlined text-slate-400 hover:text-[#00f2ff] cursor-pointer" data-icon="settings">settings</span>
+</div>
+</div>
+</header>
+<!-- Sidebar Navigation -->
+<aside class="bg-[#1a1c20] dark:bg-[#1a1c20] text-[#00f2ff] dark:text-[#00f2ff] font-['JetBrains_Mono'] text-[10px] tracking-widest uppercase docked h-full left-0 w-64 border-r border-[#00f2ff]/10 tonal shift via surface_container_low shadow-xl shadow-black/50 fixed left-0 top-14 bottom-0 flex flex-col z-40">
+<div class="p-6 border-b border-outline-variant/10">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-10 h-10 bg-surface-container-highest flex items-center justify-center border border-primary-container/20 overflow-hidden">
+<img alt="Avatar" class="w-8 h-8 opacity-80" data-alt="Cyberpunk military avatar with digital glitch effects and neon circuitry patterns in monochromatic cyan tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqrQj_bMUIMwOCq8INmSyM6DhiLtkipZs8f7NU6x8HlKAgHwD4lr4qyXUqHVpbvrT5Vjw-7CZbyjpewcTY3T9Kx2wcjHiEFCKS-a3NovTZYE7H4Q6Y69Wo0pgAHnRphcjNcoSQEiycwjAIBn_FGq_8-AUj3VRsEUHpbs1-n3moH6xTG1hlS-u3ZUT4GMa-V7Lqth9jV1jbmXWznJu7MYxPpZinCt1j50t0yPZnYrzHm4rjDyLKCpu0eeCoeamlA_7-fefn0IUW-MhJ"/>
+</div>
+<div>
+<div class="text-on-surface font-bold">NODE_049</div>
+<div class="text-primary-container/60 text-[8px]">SYS_ACTIVE // ALPHA</div>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary font-bold py-2 hover:bg-primary-fixed-dim transition-all active:scale-[0.98]">
+                INITIATE_SCAN
+            </button>
+</div>
+<nav class="flex-1 py-4">
+<div class="bg-[#00f2ff]/10 text-[#00f2ff] border-r-4 border-[#00f2ff] px-6 py-3 flex items-center gap-4 cursor-pointer translate-x-1 duration-200">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>DASHBOARD</span>
+</div>
+<div class="text-slate-400 hover:bg-[#1e2024] px-6 py-3 flex items-center gap-4 cursor-pointer transition-all hover:translate-x-1">
+<span class="material-symbols-outlined" data-icon="lan">lan</span>
+<span>NETWORK</span>
+</div>
+<div class="text-slate-400 hover:bg-[#1e2024] px-6 py-3 flex items-center gap-4 cursor-pointer transition-all hover:translate-x-1">
+<span class="material-symbols-outlined" data-icon="radar">radar</span>
+<span>TARGETING</span>
+</div>
+<div class="text-slate-400 hover:bg-[#1e2024] px-6 py-3 flex items-center gap-4 cursor-pointer transition-all hover:translate-x-1">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span>PSYOPS_CORE</span>
+</div>
+<div class="text-slate-400 hover:bg-[#1e2024] px-6 py-3 flex items-center gap-4 cursor-pointer transition-all hover:translate-x-1">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span>DECRYPTION</span>
+</div>
+<div class="text-slate-400 hover:bg-[#1e2024] px-6 py-3 flex items-center gap-4 cursor-pointer transition-all hover:translate-x-1">
+<span class="material-symbols-outlined" data-icon="folder_managed">folder_managed</span>
+<span>ARCHIVE</span>
+</div>
+</nav>
+<div class="p-6 border-t border-outline-variant/10">
+<div class="text-slate-500 hover:text-white flex items-center gap-4 cursor-pointer text-[10px] uppercase font-mono">
+<span class="material-symbols-outlined" data-icon="power_settings_new">power_settings_new</span>
+<span>LOGOUT // TERMINATE_SESSION</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="fixed left-64 right-80 top-14 bottom-8 overflow-y-auto p-6 bg-surface-container-lowest">
+<!-- Intel Processing Input -->
+<section class="mb-8">
+<div class="flex items-center justify-between mb-2">
+<label class="font-headline text-xs font-bold text-primary-container tracking-widest uppercase">INTEL_PROCESSING_INPUT</label>
+<span class="font-mono text-[9px] text-outline">//INP.04 // STREAM_ID: KH-88</span>
+</div>
+<div class="relative group">
+<textarea class="w-full bg-surface-container-highest border-none focus:ring-1 focus:ring-primary p-4 font-mono text-sm text-on-surface h-32 resize-none placeholder:text-outline-variant" placeholder="INITIATE DATA INGESTION: PASTE RAW ENCRYPTED STREAM OR TARGET COORDINATES..."></textarea>
+<div class="absolute bottom-4 right-4 flex gap-2">
+<button class="bg-surface-container text-outline px-3 py-1 text-[10px] font-mono hover:text-primary-container border border-outline-variant/20">ATTACH_SIG</button>
+<button class="bg-primary-container/20 text-primary-container px-3 py-1 text-[10px] font-mono hover:bg-primary-container/30 border border-primary-container/40">PARSE_STREAM</button>
+</div>
+</div>
+</section>
+<!-- Cognitive Analysis Bento Grid -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Sentiment Line Graphs Card -->
+<div class="col-span-12 glass-panel p-5 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-[2px] bg-primary-container"></div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline font-bold text-sm tracking-widest uppercase text-on-surface">COGNITIVE_BIAS_DETECTION</h3>
+<p class="font-mono text-[10px] text-outline-variant italic">REAL-TIME TEMPORAL ANALYSIS // ALPHA_STREAM</p>
+</div>
+<div class="flex gap-2">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 bg-primary-container"></span>
+<span class="font-mono text-[9px] text-outline">NEUTRAL</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 bg-secondary"></span>
+<span class="font-mono text-[9px] text-outline">ADVERSARIAL</span>
+</div>
+</div>
+</div>
+<div class="h-48 w-full flex items-end gap-1 px-2 relative">
+<!-- Simulated Data Grid -->
+<div class="absolute inset-0 grid grid-cols-12 grid-rows-4 pointer-events-none opacity-5">
+<div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-b border-white"></div>
+<div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-b border-white"></div>
+<div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-b border-white"></div>
+</div>
+<!-- Vector Visualization -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none">
+<path class="opacity-80" d="M0 80 Q 50 120 100 90 T 200 60 T 300 110 T 400 40 T 500 85 T 600 30 T 700 95 T 800 50" fill="none" stroke="#00f2ff" stroke-width="2"></path>
+<path class="opacity-60" d="M0 100 Q 80 140 160 110 T 320 80 T 480 130 T 640 60 T 800 105" fill="none" stroke="#ebb2ff" stroke-dasharray="4 2" stroke-width="1.5"></path>
+</svg>
+</div>
+</div>
+<!-- Scrolling Event Log -->
+<div class="col-span-7 bg-surface-container-high/50 p-4 font-mono text-[11px] h-64 overflow-hidden border-l border-primary-container/20">
+<div class="flex justify-between items-center mb-4 text-primary-container border-b border-primary-container/10 pb-2">
+<span>SYSTEM_EVENT_LOG</span>
+<span>FILTER: ALL_OPS</span>
+</div>
+<div class="space-y-2 opacity-80">
+<div class="flex gap-4">
+<span class="text-outline-variant">[14:22:01]</span>
+<span class="text-on-surface">NODE_SCAN: Initializing deep packet inspection on cluster 0x44F...</span>
+</div>
+<div class="flex gap-4">
+<span class="text-outline-variant">[14:22:05]</span>
+<span class="text-secondary">WARNING: Anomalous cognitive signature detected in social feed #991</span>
+</div>
+<div class="flex gap-4">
+<span class="text-outline-variant">[14:22:09]</span>
+<span class="text-on-surface">DECRYPT: Layer 4 handshake successful. Accessing sub-graph...</span>
+</div>
+<div class="flex gap-4">
+<span class="text-outline-variant">[14:22:12]</span>
+<span class="text-primary-container font-bold">INFO: 88% confidence score reached on target entity identification.</span>
+</div>
+<div class="flex gap-4">
+<span class="text-outline-variant">[14:22:15]</span>
+<span class="text-on-surface">SYS: Periodic health check completed. All nodes operational.</span>
+</div>
+<div class="flex gap-4">
+<span class="text-outline-variant">[14:22:18]</span>
+<span class="text-on-tertiary-container">CRITICAL: Buffer overflow attempt detected from source IP: 192.x.x.x</span>
+</div>
+<div class="flex gap-4">
+<span class="text-outline-variant">[14:22:20]</span>
+<span class="text-on-surface">LOG: Memory sanitization in progress...</span>
+</div>
+</div>
+</div>
+<!-- Target Sentiment Heatmap -->
+<div class="col-span-5 bg-surface-container p-4 border border-outline-variant/10">
+<div class="text-[10px] font-headline font-bold text-on-surface-variant uppercase mb-4 tracking-tighter">TARGET_SENTIMENT_VECTORS</div>
+<div class="grid grid-cols-5 gap-1">
+<!-- Dynamic Grid Blocks -->
+<div class="aspect-square bg-on-tertiary-container/80"></div><div class="aspect-square bg-on-tertiary-container/60"></div><div class="aspect-square bg-on-tertiary-container/20"></div><div class="aspect-square bg-surface-container-highest"></div><div class="aspect-square bg-surface-container-highest"></div>
+<div class="aspect-square bg-on-tertiary-container/40"></div><div class="aspect-square bg-primary-container/40"></div><div class="aspect-square bg-primary-container/20"></div><div class="aspect-square bg-surface-container-highest"></div><div class="aspect-square bg-surface-container-highest"></div>
+<div class="aspect-square bg-on-tertiary-container/20"></div><div class="aspect-square bg-primary-container/60"></div><div class="aspect-square bg-primary-container/80"></div><div class="aspect-square bg-primary-container/40"></div><div class="aspect-square bg-surface-container-highest"></div>
+<div class="aspect-square bg-surface-container-highest"></div><div class="aspect-square bg-primary-container/30"></div><div class="aspect-square bg-primary-container/50"></div><div class="aspect-square bg-primary-container/20"></div><div class="aspect-square bg-surface-container-highest"></div>
+<div class="aspect-square bg-surface-container-highest"></div><div class="aspect-square bg-surface-container-highest"></div><div class="aspect-square bg-primary-container/10"></div><div class="aspect-square bg-surface-container-highest"></div><div class="aspect-square bg-surface-container-highest"></div>
+</div>
+<div class="mt-4 flex items-center justify-between font-mono text-[9px] text-outline">
+<span>HOSTILE</span>
+<span>STABLE</span>
+<span>FRIENDLY</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Right Panel: Threat Network Visualization -->
+<aside class="fixed right-0 top-14 bottom-8 w-80 bg-surface-container border-l border-outline-variant/10 p-4 flex flex-col gap-6">
+<div class="glass-panel p-4 h-64 relative border border-secondary/20">
+<div class="absolute top-0 left-0 w-full h-[2px] bg-secondary"></div>
+<div class="text-xs font-headline font-bold text-secondary uppercase mb-4 tracking-widest">THREAT_NETWORK_MAP</div>
+<!-- Simulated Node Diagram -->
+<div class="relative h-40 flex items-center justify-center">
+<div class="absolute w-24 h-24 border border-secondary/20 rounded-full animate-pulse"></div>
+<div class="absolute w-40 h-40 border border-secondary/10 rounded-full"></div>
+<!-- Central Node -->
+<div class="z-10 w-4 h-4 bg-secondary shadow-[0_0_10px_#ebb2ff] rotate-45"></div>
+<!-- Peripheral Nodes -->
+<div class="absolute top-4 left-10 w-2 h-2 bg-primary-container"></div>
+<div class="absolute bottom-8 right-12 w-3 h-3 bg-on-tertiary-container"></div>
+<div class="absolute top-12 right-6 w-2 h-2 bg-secondary opacity-50"></div>
+<!-- Connection Lines -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-30">
+<line stroke="#ebb2ff" stroke-width="1" x1="50%" x2="20%" y1="50%" y2="20%"></line>
+<line stroke="#ebb2ff" stroke-width="1" x1="50%" x2="80%" y1="50%" y2="70%"></line>
+<line stroke="#ebb2ff" stroke-width="1" x1="50%" x2="70%" y1="50%" y2="30%"></line>
+</svg>
+</div>
+<div class="mt-2 text-center font-mono text-[10px] text-secondary/70 tracking-tighter uppercase">
+                ACTIVE_NODES: 124 // THREAT_CLUSTERS: 3
+            </div>
+</div>
+<div class="flex-1 bg-surface-container-high/30 overflow-hidden flex flex-col">
+<div class="px-3 py-2 bg-surface-container-high text-[10px] font-mono text-outline-variant border-b border-outline-variant/10">NODE_DATA_TABLE // RAW</div>
+<div class="flex-1 overflow-y-auto">
+<table class="w-full text-left font-mono text-[9px]">
+<thead class="sticky top-0 bg-surface-container text-outline-variant uppercase">
+<tr>
+<th class="p-2 border-b border-outline-variant/10">ID</th>
+<th class="p-2 border-b border-outline-variant/10">LATENCY</th>
+<th class="p-2 border-b border-outline-variant/10">RISK</th>
+</tr>
+</thead>
+<tbody class="text-on-surface/80">
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="p-2 border-b border-outline-variant/5">0xFF-1</td>
+<td class="p-2 border-b border-outline-variant/5">12ms</td>
+<td class="p-2 border-b border-outline-variant/5 text-on-tertiary-container">HIGH</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="p-2 border-b border-outline-variant/5">0xAC-9</td>
+<td class="p-2 border-b border-outline-variant/5">44ms</td>
+<td class="p-2 border-b border-outline-variant/5 text-primary-container">LOW</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="p-2 border-b border-outline-variant/5">0xBB-4</td>
+<td class="p-2 border-b border-outline-variant/5">312ms</td>
+<td class="p-2 border-b border-outline-variant/5 text-secondary">MED</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="p-2 border-b border-outline-variant/5">0xDE-0</td>
+<td class="p-2 border-b border-outline-variant/5">08ms</td>
+<td class="p-2 border-b border-outline-variant/5 text-primary-container">LOW</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="p-2 border-b border-outline-variant/5">0xEE-2</td>
+<td class="p-2 border-b border-outline-variant/5">82ms</td>
+<td class="p-2 border-b border-outline-variant/5 text-on-tertiary-container">HIGH</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="p-2 border-b border-outline-variant/5">0xFA-3</td>
+<td class="p-2 border-b border-outline-variant/5">19ms</td>
+<td class="p-2 border-b border-outline-variant/5 text-primary-container">LOW</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</aside>
+<!-- Bottom Ticker -->
+<footer class="bg-[#111318] dark:bg-[#111318] text-[#ebb2ff] dark:text-[#ebb2ff] font-['JetBrains_Mono'] text-[9px] uppercase italic docked full-width bottom-0 h-8 border-t border-[#ebb2ff]/20 high-contrast ticker bar flat no shadows fixed bottom-0 left-0 w-full flex items-center px-4 justify-between z-50 overflow-hidden">
+<div class="flex items-center gap-4 bg-background z-10 pr-4 h-full border-r border-[#ebb2ff]/20">
+<span class="font-bold text-[#00f2ff]">LIVE_INTEL_FEED</span>
+<span class="material-symbols-outlined text-xs" data-icon="sensors">sensors</span>
+</div>
+<div class="flex-1 relative overflow-hidden h-full flex items-center">
+<div class="ticker-scroll flex gap-12 text-[#ebb2ff]/80">
+<span>[SOURCE: RED_ALPHA] Confidence: 94.2% - Hostile narrative detected in sector 7G...</span>
+<span>[SOURCE: OMNI_SCAN] Confidence: 88.0% - Regional decryption completed successfully...</span>
+<span>[SOURCE: DEEP_LINK] Confidence: 71.5% - Anomalous traffic detected in encrypted channel B...</span>
+<span>[SOURCE: SIG_INTEL] Confidence: 99.8% - Hardware tampering detected at node site 4...</span>
+<span>[SOURCE: RED_ALPHA] Confidence: 94.2% - Hostile narrative detected in sector 7G...</span>
+</div>
+</div>
+<div class="flex items-center gap-6 bg-background z-10 pl-4 h-full border-l border-[#ebb2ff]/20">
+<a class="text-slate-500 hover:text-white transition-colors" href="#">SECURE_COMMS</a>
+<a class="text-slate-500 hover:text-white transition-colors" href="#">HELP_DESK</a>
+<a class="text-slate-500 hover:text-white transition-colors" href="#">CLEARANCE_REQ</a>
+<span class="text-slate-600 ml-4 font-mono">// STATUS: NOMINAL</span>
+</div>
+</footer>
+</body></html>

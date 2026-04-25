@@ -1,0 +1,17 @@
+{
+  "model_name": "bert-base-uncased",
+  "model_type": "BertForSequenceClassification",
+  "num_labels": 2,
+  "labels": {"0": "FAKE", "1": "REAL"},
+  "max_sequence_length": 512,
+  "training": {
+    "dataset": "WELFake_Dataset",
+    "dataset_size": 72134,
+    "epochs_trained": 7,
+    "learning_rate": 2e-5,
+    "batch_size": 8,
+    "optimizer": "AdamW"
+  },
+  "version": "2.0.0",
+  "description": "Fine-tuned BERT for fake news detection, part of the Cognitive Warfare Simulator"
+}
